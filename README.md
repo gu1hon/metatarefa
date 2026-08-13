@@ -1,2 +1,0 @@
-# metatarefa
-meta tarefa
