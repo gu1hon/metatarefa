@@ -15,13 +15,14 @@ for (let i = 0; i < botoes.length; i++) {
 }
 
 const contadores = document.querySelectorAll(".contador");
-const tempoObjetivo1 = new Date("2026-08-22T00:00:00");
-const tempoObjetivo2 = new Date("2023-12-05T00:00:00");
-const tempoObjetivo3 = new Date("2023-12-30T00:00:00");
-const tempoObjetivo4 = new Date("2024-02-01T00:00:00");
+
+// Todas as datas atualizadas para 30/12/2027
+const tempoObjetivo1 = new Date("2027-12-30T00:00:00");
+const tempoObjetivo2 = new Date("2027-12-30T00:00:00");
+const tempoObjetivo3 = new Date("2027-12-30T00:00:00");
+const tempoObjetivo4 = new Date("2027-12-30T00:00:00");
 
 const tempos = [tempoObjetivo1, tempoObjetivo2, tempoObjetivo3, tempoObjetivo4];
-
 
 function calculaTempo(tempoObjetivo) {
     let tempoAtual = new Date();
@@ -34,7 +35,7 @@ function calculaTempo(tempoObjetivo) {
     segundos %= 60;
     minutos %= 60;
     horas %= 24;
-
+   
     if (tempoFinal > 0) {
         return [dias, horas, minutos, segundos];
     } else {
@@ -43,13 +44,16 @@ function calculaTempo(tempoObjetivo) {
 }
 
 function atualizaCronometro() {
-    document.getElementById("dias0").textContent = calculaTempo(tempos[0])[0];
-    document.getElementById("horas0").textContent = calculaTempo(tempos[0])[1];
-    document.getElementById("min0").textContent = calculaTempo(tempos[0])[2];
-    document.getElementById("seg0").textContent = calculaTempo(tempos[0])[3];
-
     for (let i = 0; i < contadores.length; i++) {
-        // contadores[i].textContent = calculaTempo(tempos[i]);
+        const tempo = calculaTempo(tempos[i]);
+       
+        // Atualiza os elementos de cada contador (diasX, horasX, minX, segX)
+        if (document.getElementById(`dias${i}`)) {
+            document.getElementById(`dias${i}`).textContent = tempo[0];
+            document.getElementById(`horas${i}`).textContent = tempo[1];
+            document.getElementById(`min${i}`).textContent = tempo[2];
+            document.getElementById(`seg${i}`).textContent = tempo[3];
+        }
     }
 }
 
